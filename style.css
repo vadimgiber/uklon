@@ -318,3 +318,40 @@ body #toast:not(.ride-alert).show{display:flex;align-items:center;gap:16px;min-h
 body #ride .route-zones>label{position:relative}
 body #ride .route-zones>label::after{content:"";position:absolute;z-index:1;right:15px;top:calc(50% + 4px);width:8px;height:8px;border-right:2px solid var(--ink,#20291f);border-bottom:2px solid var(--ink,#20291f);border-radius:1px;transform:translateY(-65%) rotate(45deg);pointer-events:none}
 body #ride .route-zones select{position:relative;z-index:0;padding-right:34px;background-image:none!important;-webkit-appearance:none;appearance:none}
+
+/* Compact, consistent district pickers aligned with the route fields. */
+body #ride .route-zones>label{height:52px;min-height:52px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:5px 12px;box-sizing:border-box;line-height:1.2}
+body #ride .route-zones select{width:100%;height:22px;min-height:22px;margin:0;padding:0 34px 0 0;border:0;border-radius:3px;font-size:11px;line-height:22px}
+body #ride .route-zones>label::after{top:calc(50% + 4px);right:14px;width:7px;height:7px;border-width:1.8px;transform:translateY(-65%) rotate(45deg)}
+body #ride .route-zones>label{height:48px;min-height:48px;padding:4px 12px;gap:3px}
+
+/* Keep address suggestions visible outside the rounded input wrapper. */
+body #ride .address-field>div{overflow:visible}
+
+/* Cohesive palettes: every surface follows the selected theme. */
+body[data-theme="light"]{--paper:#f4f5ef;--ink:#20291f;--lime:#d3f36b;--accent:#82994f;--surface:#ffffff;--surface-raised:#f4f6ef;--line:#e2e7db;--muted:#778071;--hero-surface:#263126}
+body[data-theme="dark"]{--paper:#171d19;--ink:#eff2e9;--lime:#c9ed75;--accent:#c9ed75;--surface:#202820;--surface-raised:#293329;--line:#3d493d;--muted:#b4bdad;--hero-surface:#111711;color-scheme:dark}
+body[data-theme="lavender"]{--paper:#f4eff9;--ink:#352a40;--lime:#d0b5ee;--accent:#8668a2;--surface:#fffaff;--surface-raised:#f2eaf8;--line:#e2d5ed;--muted:#796d84;--hero-surface:#40334e}
+body[data-theme="ocean"]{--paper:#edf5f7;--ink:#203947;--lime:#a7d8df;--accent:#438594;--surface:#fbfeff;--surface-raised:#e6f1f3;--line:#d1e1e5;--muted:#667d88;--hero-surface:#203947}
+body[data-theme] header,body[data-theme] footer,body[data-theme] .order,body[data-theme] .car-card,body[data-theme] .card,body[data-theme] .grid article,body[data-theme] .feature-grid article,body[data-theme] .steps article,body[data-theme] .stat-card,body[data-theme] .trip-row,body[data-theme] .setting-row,body[data-theme] .offer-card,body[data-theme] .selected-offer,body[data-theme] .search-empty,body[data-theme] .site-search,body[data-theme] .site-search-panel,body[data-theme] .notifications-panel,body[data-theme] .notifications-panel-head,body[data-theme] .calendar-popover,body[data-theme] .address-suggest-list{background-color:var(--surface);color:var(--ink);border-color:var(--line)}
+body[data-theme] .benefits,body[data-theme] .map-section,body[data-theme] .visual,body[data-theme] .stat-card,body[data-theme] .map-note,body[data-theme] .guide-note,body[data-theme] .floating-chip,body[data-theme] .map-pick-controls button,body[data-theme] .address-chip,body[data-theme] .address-suggest-icon,body[data-theme] .search-suggestion:hover,body[data-theme] .search-suggestion:focus,body[data-theme] .notifications-button:hover,body[data-theme] .notifications-button[aria-expanded="true"],body[data-theme] .notification-history-item.unread,body[data-theme] .history-icon,body[data-theme] .calendar-head button,body[data-theme] .calendar-day{background-color:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+body[data-theme] .visual{background:radial-gradient(ellipse,var(--surface),var(--surface-raised) 72%)}
+body[data-theme] .hero i,body[data-theme] h2 i,body[data-theme] .rating,body[data-theme] .feature-grid article b{color:var(--accent)}
+body[data-theme] .hero small,body[data-theme] .steps>small,body[data-theme] .hero p,body[data-theme] .grid p,body[data-theme] .benefits p,body[data-theme] .drivers p,body[data-theme] footer span,body[data-theme] .map-routing-note,body[data-theme] .search-suggestion small,body[data-theme] .search-suggestion-empty,body[data-theme] .notifications-empty,body[data-theme] .notifications-footnote{color:var(--muted)}
+body[data-theme] .drivers,body[data-theme] .auth-art,body[data-theme] .profile-welcome{background:var(--hero-surface);color:#fff}
+body[data-theme] .dark{background:var(--ink);color:var(--paper)}
+body[data-theme="dark"] .dark{background:var(--lime);color:#171d19}
+body[data-theme] .theme-toggle,body[data-theme] .account-button,body[data-theme] .notifications-button,body[data-theme] .site-search input,body[data-theme] .vehicle-filter input,body[data-theme] .sort-filter select{background-color:var(--surface);color:var(--ink);border-color:var(--line)}
+body[data-theme] .search-suggestion-icon{background:var(--surface-raised);color:var(--accent)}
+body[data-theme] .address-field>div,body[data-theme] .route-zones>label,body[data-theme] #class,body[data-theme] .vehicle-filter input,body[data-theme] .sort-filter select{background-color:var(--surface);color:var(--ink);border-color:var(--line)}
+body[data-theme] .address-field button,body[data-theme] .profile-nav button.selected{background-color:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+body[data-theme] .map-pick-controls button.active,body[data-theme] .calendar-control button:hover,body[data-theme] .calendar-control button[aria-expanded="true"],body[data-theme] .calendar-day.selected,body[data-theme] .calendar-day.discount{background-color:var(--lime);color:var(--ink);border-color:var(--accent)}
+body[data-theme] .search-suggestion-heading,body[data-theme] .notifications-panel-head small,body[data-theme] .notifications-button em{color:var(--accent)}
+body[data-theme] .top-notice-demo,body[data-theme] .top-notice-progress span,body[data-theme] .top-notice-close{background:var(--surface-raised);color:var(--ink);border-color:var(--line)}
+/* Keep accent buttons readable in every palette. */
+body[data-theme] .btn,body[data-theme] .auth-submit,body[data-theme] #ride>button:not(.add-stop),body[data-theme] .profile-form button{color:var(--ink)}
+body[data-theme] .suggestion-icon{background:var(--surface-raised);color:var(--accent)}
+/* Dark text on bright accents, including the light-colored dark-mode palette. */
+body[data-theme="light"],body[data-theme="lavender"],body[data-theme="ocean"]{--on-accent:var(--ink)}
+body[data-theme="dark"]{--on-accent:#172019}
+body[data-theme] .btn,body[data-theme] .auth-submit,body[data-theme] #ride>button:not(.add-stop),body[data-theme] .profile-form button,body[data-theme] .map-pick-controls button.active,body[data-theme] .calendar-control button:hover,body[data-theme] .calendar-control button[aria-expanded="true"],body[data-theme] .calendar-day.selected,body[data-theme] .calendar-day.discount{color:var(--on-accent)}
